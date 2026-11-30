@@ -1,0 +1,62 @@
+{
+  "name": "aplisay-frontend",
+  "version": "0.1.0",
+  "description": "Web app for an Aplisay server: build, deploy and observe voice AI agents",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aplisay/frontend.git"
+  },
+  "private": true,
+  "packageManager": "yarn@1.22.22",
+  "engines": {
+    "node": "^22.22.2 || >=24.15.0"
+  },
+  "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write \"src/**/*.{js,jsx}\""
+  },
+  "dependencies": {
+    "@apidevtools/swagger-parser": "^13.1.0",
+    "@aplisay/react-widget": "^0.1.8",
+    "@emotion/react": "^11.11.1",
+    "@emotion/styled": "^11.11.0",
+    "@mui/icons-material": "^5.14.0",
+    "@mui/joy": "^5.0.0-beta.36",
+    "@mui/material": "^5.15.17",
+    "axios": "^1.4.0",
+    "axios-hooks": "^4.0.0",
+    "better-auth": "^1.6.20",
+    "dompurify": "^3.2.4",
+    "elkjs": "^0.11.1",
+    "get-user-locale": "^2.3.1",
+    "lru-cache": "^7.18.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-icons": "^5.2.1",
+    "react-router-dom": "^6.14.2",
+    "reactflow": "^11.11.4",
+    "remarkable": "^2.0.1",
+    "swagger-ui-react": "^5.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^10",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7",
+    "globals": "^17",
+    "jsdom": "^31.0.0",
+    "prettier": "^3.2.5",
+    "vite": "^8.3.8",
+    "vite-plugin-node-polyfills": "^0.28.0",
+    "vitest": "^5.1.0"
+  }
+}

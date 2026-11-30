@@ -1,0 +1,67 @@
+name: Bug report
+description: Something in the app does not work as the docs say it should.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove API keys, passwords and real phone numbers before you post.
+        Report a security problem privately, as SECURITY.md describes, not here.
+
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit of this app
+      description: A release tag, or the output of `git rev-parse --short HEAD`.
+    validations:
+      required: true
+
+  - type: input
+    id: server
+    attributes:
+      label: Version or commit of the server
+      description: The `build` field of `GET /api/health`, or the tag you run.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: how
+    attributes:
+      label: How you run the app
+      options:
+        - The container
+        - yarn start
+        - My own web server
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+      description: The steps, in order.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened
+    validations:
+      required: true
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Browser console messages
+      render: text
+    validations:
+      required: false

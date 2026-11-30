@@ -1,0 +1,31 @@
+name: Question
+description: You are stuck, or the docs do not say.
+title: "[question]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Support is best effort. Remove API keys, passwords and real phone numbers before you post.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: What you are trying to do
+    validations:
+      required: true
+
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you tried, and what happened
+    validations:
+      required: true
+
+  - type: input
+    id: how
+    attributes:
+      label: How you run the app and the server
+      description: For example the container, with the server's compose bundle.
+    validations:
+      required: false

@@ -1,0 +1,54 @@
+# The app and a proxy to the API server on one origin.
+# API_UPSTREAM is host:port of the API server.
+map $http_upgrade $connection_upgrade {
+  default upgrade;
+  '' close;
+}
+
+server {
+  listen 8080;
+  root /usr/share/nginx/html;
+  index index.html;
+
+  # The app's own page at /api (the API reference). Without this exact match
+  # nginx answers /api with a redirect to /api/, which goes to the API server.
+  location = /api {
+    add_header Cache-Control "no-cache";
+    try_files /index.html =404;
+  }
+
+  # REST API, and the better-auth routes under /api/auth.
+  location /api/ {
+    proxy_pass http://${API_UPSTREAM};
+    proxy_http_version 1.1;
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    client_max_body_size 20m;
+  }
+
+  # Websockets the API hands out by path: call progress and text chat.
+  # They are long-lived, so the read timeout is raised from the 60 s default.
+  location ~ ^/(progress|chat)/ {
+    proxy_pass http://${API_UPSTREAM};
+    proxy_http_version 1.1;
+    proxy_set_header Host $http_host;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $connection_upgrade;
+    proxy_read_timeout 1h;
+    proxy_send_timeout 1h;
+  }
+
+  # File names under /assets carry a content hash.
+  location /assets/ {
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    try_files $uri =404;
+  }
+
+  # Client-side routes. index.html must not be cached, or a new build is not
+  # picked up.
+  location / {
+    add_header Cache-Control "no-cache";
+    try_files $uri /index.html;
+  }
+}

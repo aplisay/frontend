@@ -1,0 +1,2 @@
+# For Netlify and similar hosts: the app has its own routes, so any path serves index.html.
+/* /index.html 200

@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/aplisay/frontend/blob/main/SECURITY.md
+    about: Report a vulnerability privately. Do not open a public issue.
+  - name: A fault in the API, a call or a phone number
+    url: https://github.com/aplisay/aplisay/issues
+    about: Those belong to the server, not to this app.
+  - name: Commercial support or hosted service
+    url: https://aplisay.com/contact
+    about: Support agreements, and Aplisay running the platform for you.
