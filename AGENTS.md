@@ -21,9 +21,12 @@ docker run -d --network aplisay_default -p 127.0.0.1:8080:8080 aplisay-frontend
 
 Rules that save time:
 
-- The command above joins the network of the server's compose bundle. Stop
-  the server's test page first (`docker compose stop ui`): it also uses
-  port 8080.
+- A current server compose bundle already runs this app as its `frontend`
+  service on port 8080. Check `docker compose ps` in the server's folder
+  before you build anything.
+- The command above joins the network of the server's compose bundle. Free
+  port 8080 first: `docker compose stop frontend` (`stop ui` on an older
+  bundle, which runs a test page there).
 - The app needs a running Aplisay server. Check the server first:
   `curl http://localhost:4000/api/health`.
 - Sign in with an API key. On a self-hosted server the first key is
