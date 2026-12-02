@@ -28,14 +28,19 @@ You need a running Aplisay server and an API key. The server's
 [local quickstart](https://github.com/aplisay/aplisay/blob/main/docs/self-hosting/quickstart-local.md)
 gives you both in a few minutes.
 
+A current server bundle already runs this app, as its `frontend` service on
+port 8080. If yours does, open <http://localhost:8080> and skip the commands
+below. They are for running your own build.
+
 ```shell
 docker build -t aplisay-frontend .
 docker run -d --network aplisay_default -p 127.0.0.1:8080:8080 aplisay-frontend
 ```
 
 This joins the server's compose network (`aplisay_default`) and reaches the
-API as `api:4000`. The server's test page also uses port 8080, so stop it
-first with `docker compose stop ui` in the server's folder.
+API as `api:4000`. Port 8080 is in use by the bundle, so free it first: run
+`docker compose stop frontend` in the server's folder (`stop ui` on an older
+bundle, which runs a test page there).
 
 Open <http://localhost:8080>, and sign in with the API key. On your own
 server the first key is `BOOTSTRAP_API_KEY` in its `.env` file.

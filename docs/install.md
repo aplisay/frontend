@@ -11,6 +11,10 @@ The app needs an Aplisay server. If you do not have one, follow the server's
 [local quickstart](https://github.com/aplisay/aplisay/blob/main/docs/self-hosting/quickstart-local.md)
 first. It ends with a server on `http://localhost:4000` and an API key.
 
+A current server bundle already runs this app, as its `frontend` service on
+port 8080, from the prebuilt image. Read on if you want your own build, a
+server that is not in that bundle, or a public host.
+
 ## As a container
 
 ```shell
@@ -24,9 +28,10 @@ Open <http://localhost:8080>.
 The default is `api:4000`, which fits a container on the network of the
 server's compose bundle. That network is `aplisay_default`.
 
-The server's compose bundle runs a test page on port 8080. Stop it first with
-`docker compose stop ui` in the server's folder, or publish the app on
-another port. If the server has user accounts, the address people open the
+The server's compose bundle uses port 8080. Free it first with
+`docker compose stop frontend` in the server's folder, or publish your
+container on another port. An older bundle runs a test page there: stop it
+with `docker compose stop ui`. If the server has user accounts, the address people open the
 app at must be in the server's `BETTER_AUTH_TRUSTED_ORIGINS`.
 `scripts/compose-setup.sh --accounts` puts `http://localhost:8080` there.
 
@@ -55,7 +60,7 @@ Because of that, the API server needs no CORS setting for the app.
 
 ### Prebuilt image
 
-From the first tagged release, each version is also published as
+Each tagged version is also published as
 `ghcr.io/aplisay/frontend:<version>`, for amd64 and arm64. Use it in place
 of `aplisay-frontend` in the commands above, with no `docker build`. It is
 built with no build settings, so it has no social sign-in buttons and no
