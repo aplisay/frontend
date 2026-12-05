@@ -34,6 +34,11 @@ import FormLabel from '@mui/joy/FormLabel';
 import SelectAgent from '../agent/SelectAgent';
 import SelectVoice from '../agent/SelectVoice';
 import AuxSttToggle, { auxSttFromOptions, outputSttFromOptions, withAuxStt, withOutputStt } from '../agent/AuxSttToggle';
+import BackgroundAudioControl, {
+  backgroundAudioFromOptions,
+  supportsBackgroundAudio,
+  withBackgroundAudio,
+} from '../agent/BackgroundAudioControl';
 import TemperatureSlider from '../agent/TemperatureSlider';
 import PromptInput from '../agent/PromptInput';
 import FunctionCalls from '../functions/FunctionCalls';
@@ -107,6 +112,7 @@ export default function AgentEditModal({ member, onClose, onSaved, setError, set
   const [auxStt, setAuxStt] = useState(auxSttFromOptions(member?.options));
   // Output audit transcription (options.tts.output): off unless stored — it adds cost.
   const [outputStt, setOutputStt] = useState(outputSttFromOptions(member?.options));
+  const [backgroundAudio, setBackgroundAudio] = useState(backgroundAudioFromOptions(member?.options));
   const [voiceLocales, setVoiceLocales] = useState(null);
   const [voices, setVoices] = useState({});
   const [sttProviders, setSttProviders] = useState([]);
@@ -276,8 +282,12 @@ export default function AgentEditModal({ member, onClose, onSaved, setError, set
     // Auxiliary transcription — only for models that accept options.stt.aux
     // (the catalogue's hasAuxStt); other models keep whatever they stored.
     const withAux = models?.[modelName]?.hasAuxStt ? withAuxStt(built, auxStt) : built;
-    return models?.[modelName]?.hasOutputStt ? withOutputStt(withAux, outputStt) : withAux;
-  }, [options, greetingKind, greetingValue, temperature, audioModel, voice, voiceDirty, language, sttVendor, sttProviders, models, modelName, auxStt, outputStt]);
+    const withOutput = models?.[modelName]?.hasOutputStt ? withOutputStt(withAux, outputStt) : withAux;
+    // Other runtimes ignore the option, so a model without it keeps what it stored.
+    return supportsBackgroundAudio(modelName, audioModel)
+      ? withBackgroundAudio(withOutput, backgroundAudio)
+      : withOutput;
+  }, [options, greetingKind, greetingValue, temperature, audioModel, voice, voiceDirty, language, sttVendor, sttProviders, models, modelName, auxStt, outputStt, backgroundAudio]);
 
   const onSave = useCallback(async () => {
     if (!member?.id) return;
@@ -406,6 +416,10 @@ export default function AgentEditModal({ member, onClose, onSaved, setError, set
             setOutputStt={setOutputStt}
             sx={{ m: 0 }}
           />
+
+          {supportsBackgroundAudio(modelName, audioModel) && (
+            <BackgroundAudioControl value={backgroundAudio} onChange={setBackgroundAudio} sx={{ m: 0 }} />
+          )}
 
           <FormControl>
             <FormLabel>Prompt</FormLabel>
